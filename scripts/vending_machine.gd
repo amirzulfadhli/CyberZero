@@ -1,0 +1,25 @@
+extends Area2D
+
+var player_nearby = false
+@onready var interaction_prompt: Label = $InteractionPrompt
+@onready var vending_ui: CanvasLayer = $"../VendingMachineUI"
+
+func _on_body_entered(body: Node2D) -> void:
+	if body.name == "Player":
+		interaction_prompt.show()
+		player_nearby = true
+		print(player_nearby)
+
+func _on_body_exited(body: Node2D) -> void:
+	if body.name == "Player":
+		interaction_prompt.hide()
+		player_nearby = false
+		print(player_nearby)
+
+func _process(_delta: float) -> void:
+	if player_nearby:
+		if Input.is_action_just_pressed("interact"):
+			vending_ui.open_menu()
+
+func _ready() -> void:
+	interaction_prompt.hide()

@@ -1,0 +1,32 @@
+# Godot generated files
+.godot/
+/android/
+/build/
+/builds/
+/exports/
+
+# Export credentials
+export_credentials.cfg
+
+# WakaTime credentials
+.wakatime.cfg
+.wakatime/
+.wakatime.log
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Temporary files
+*.tmp
+*.log
+
+# Third-party Neo Zero artwork
+assets/tileset/neo_zero_*.png
+assets/tileset/neo_zero_*.png.import

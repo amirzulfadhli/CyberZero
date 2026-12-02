@@ -1,0 +1,173 @@
+[gd_scene format=3 uid="uid://dga71aw3c6sr2"]
+
+[ext_resource type="Script" uid="uid://bbh3pycf1hnla" path="res://scripts/vending_machine_ui.gd" id="1_w7amr"]
+
+[node name="VendingMachineUI" type="CanvasLayer" unique_id=67358418]
+script = ExtResource("1_w7amr")
+
+[node name="MainPanel" type="PanelContainer" parent="." unique_id=895518931]
+custom_minimum_size = Vector2(420, 360)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -210.0
+offset_top = -180.0
+offset_right = 210.0
+offset_bottom = 180.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="MainPanel" unique_id=1381277679]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MainPanel/MarginContainer" unique_id=1125679644]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="HeaderLabel" type="Label" parent="MainPanel/MarginContainer/VBoxContainer" unique_id=909120173]
+layout_mode = 2
+theme_override_colors/font_color = Color(3.465414e-06, 0.65695274, 0.65702605, 1)
+text = "CYBERZERO // DEVICE ACCESS"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DeviceNameLabel" type="Label" parent="MainPanel/MarginContainer/VBoxContainer" unique_id=2088278033]
+layout_mode = 2
+text = "VENDING MACHINE"
+
+[node name="DeviceStatusLabel" type="Label" parent="MainPanel/MarginContainer/VBoxContainer" unique_id=354867024]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0.99607843, 0.5529412, 1)
+text = "- Device Online"
+
+[node name="HSeparator" type="HSeparator" parent="MainPanel/MarginContainer/VBoxContainer" unique_id=512279690]
+layout_mode = 2
+
+[node name="DeviceInfoGrid" type="GridContainer" parent="MainPanel/MarginContainer/VBoxContainer" unique_id=1999465032]
+layout_mode = 2
+theme_override_constants/h_separation = 24
+theme_override_constants/v_separation = 8
+columns = 2
+
+[node name="DeviceLabel" type="Label" parent="MainPanel/MarginContainer/VBoxContainer/DeviceInfoGrid" unique_id=213342936]
+texture_filter = 2
+layout_mode = 2
+theme_override_colors/font_color = Color(0.65834004, 0.6583399, 0.6583399, 1)
+theme_override_font_sizes/font_size = 16
+text = "Device ID"
+
+[node name="DeviceIdValue" type="Label" parent="MainPanel/MarginContainer/VBoxContainer/DeviceInfoGrid" unique_id=1968038503]
+texture_filter = 2
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "VND-001"
+
+[node name="FirmwareLabel" type="Label" parent="MainPanel/MarginContainer/VBoxContainer/DeviceInfoGrid" unique_id=315372309]
+texture_filter = 2
+layout_mode = 2
+theme_override_colors/font_color = Color(0.57057834, 0.57057834, 0.5705784, 1)
+theme_override_font_sizes/font_size = 16
+text = "Firmware"
+
+[node name="FirmwareValue" type="Label" parent="MainPanel/MarginContainer/VBoxContainer/DeviceInfoGrid" unique_id=1894832417]
+texture_filter = 2
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "v1.0.4"
+
+[node name="NetworkLabel" type="Label" parent="MainPanel/MarginContainer/VBoxContainer/DeviceInfoGrid" unique_id=1474025068]
+texture_filter = 2
+layout_mode = 2
+theme_override_colors/font_color = Color(0.65882355, 0.65882355, 0.65882355, 1)
+text = "Network"
+
+[node name="NetworkValue" type="Label" parent="MainPanel/MarginContainer/VBoxContainer/DeviceInfoGrid" unique_id=543198372]
+texture_filter = 2
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Local"
+
+[node name="AccessLabel" type="Label" parent="MainPanel/MarginContainer/VBoxContainer/DeviceInfoGrid" unique_id=1634332620]
+texture_filter = 2
+layout_mode = 2
+theme_override_colors/font_color = Color(0.65882355, 0.65882355, 0.65882355, 1)
+theme_override_font_sizes/font_size = 16
+text = "Access Level"
+
+[node name="AccessValue" type="Label" parent="MainPanel/MarginContainer/VBoxContainer/DeviceInfoGrid" unique_id=1026231537]
+texture_filter = 2
+layout_mode = 2
+theme_override_colors/font_color = Color(0.89478564, 0.8947858, 3.85046e-07, 1)
+theme_override_font_sizes/font_size = 16
+text = "Guest"
+
+[node name="PurchaseButton" type="Button" parent="MainPanel/MarginContainer/VBoxContainer" unique_id=1905711892]
+texture_filter = 2
+custom_minimum_size = Vector2(36, 16)
+layout_mode = 2
+text = "Purchase item"
+
+[node name="InpectButton" type="Button" parent="MainPanel/MarginContainer/VBoxContainer" unique_id=1128059373]
+texture_filter = 2
+custom_minimum_size = Vector2(36, 16)
+layout_mode = 2
+text = "Inspect device"
+
+[node name="MaintenanceButton" type="Button" parent="MainPanel/MarginContainer/VBoxContainer" unique_id=43326478]
+texture_filter = 2
+custom_minimum_size = Vector2(36, 16)
+layout_mode = 2
+text = "Access maintenance terminal"
+
+[node name="DisconnectButton" type="Button" parent="MainPanel/MarginContainer/VBoxContainer" unique_id=1818951737]
+texture_filter = 2
+custom_minimum_size = Vector2(36, 16)
+layout_mode = 2
+text = "Disconnect"
+
+[node name="InspectionPanel" type="PanelContainer" parent="." unique_id=989186702]
+custom_minimum_size = Vector2(460, 400)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 262.0
+offset_top = -220.0
+offset_right = 722.0
+offset_bottom = 180.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="InspectionPanel" unique_id=894293283]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="VBoxContainer" type="VBoxContainer" parent="InspectionPanel/MarginContainer" unique_id=1843920635]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="InscpectionLabel" type="Label" parent="InspectionPanel/MarginContainer/VBoxContainer" unique_id=426615544]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0.65882355, 0.65882355, 1)
+text = "CYBERZERO // DEVICE INSPECTION"
+horizontal_alignment = 1
+justification_flags = 161
+
+[node name="Label" type="Label" parent="InspectionPanel/MarginContainer/VBoxContainer" unique_id=252352478]
+layout_mode = 2
+text = "test"
+
+[connection signal="pressed" from="MainPanel/MarginContainer/VBoxContainer/PurchaseButton" to="." method="_on_purchase_button_pressed"]
+[connection signal="pressed" from="MainPanel/MarginContainer/VBoxContainer/InpectButton" to="." method="_on_inpect_button_pressed"]
+[connection signal="pressed" from="MainPanel/MarginContainer/VBoxContainer/MaintenanceButton" to="." method="_on_purchase_button_pressed"]
+[connection signal="pressed" from="MainPanel/MarginContainer/VBoxContainer/DisconnectButton" to="." method="_on_disconnect_button_pressed"]
