@@ -19,6 +19,7 @@ func _on_body_exited(body: Node2D) -> void:
 func _process(_delta: float) -> void:
 	if player_nearby:
 		if Input.is_action_just_pressed("interact"):
+			interaction_prompt.hide()
 			vending_ui.open_menu()
 
 func _ready() -> void:
