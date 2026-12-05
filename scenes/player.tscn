@@ -6,7 +6,7 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hnmhk"]
 size = Vector2(10, 10)
 
-[node name="Player" type="CharacterBody2D" unique_id=1658207636]
+[node name="Player" type="CharacterBody2D" unique_id=1658207636 groups=["player"]]
 script = ExtResource("1_g2els")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=583724789]

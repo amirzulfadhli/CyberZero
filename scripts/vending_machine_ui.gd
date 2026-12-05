@@ -1,6 +1,6 @@
 extends CanvasLayer
 
-@onready var player = $"../Player"
+@onready var player = get_tree().get_first_node_in_group("player")
 @onready var main_panel: PanelContainer = $MainPanel 
 @onready var inspection_panel: PanelContainer = $InspectionPanel
 @onready var maintenance_panel: PanelContainer = $MaintenancePanel
@@ -62,6 +62,7 @@ func _ready() -> void:
 	update_attemps()
 	display_device_logs()
 	hide()
+	print(player != null)
 
 func open_menu() -> void:
 	player.can_move = false
@@ -145,6 +146,8 @@ func reveal_transmission() -> void:
 	terminal_log("Hidden transmission detected")
 	terminal_log("Relay ID: RLY-07")
 	terminal_log("Location: Sector 09 Service Alley")
+	GameState.transmission_discovered = true
+	GameState.set_objective("Locate Relay 07 in Sector 09")
 
 func _on_view_log_button_pressed() -> void:
 	main_panel.hide()
