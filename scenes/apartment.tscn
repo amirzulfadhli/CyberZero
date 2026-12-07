@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://bl65eiqs3d7sk" path="res://assets/tileset/neo_zero_props_02_free.png" id="2_jq6rh"]
 [ext_resource type="PackedScene" uid="uid://cx2l0v5j0o8ti" path="res://scenes/Devices/vending_machine.tscn" id="5_gy1eu"]
 [ext_resource type="Script" uid="uid://djsmhwyhkbmr7" path="res://scripts/apartment_exit.gd" id="6_2wpg1"]
+[ext_resource type="PackedScene" uid="uid://da8vaex3ughdd" path="res://scenes/Devices/workstation.tscn" id="6_5ql8h"]
 [ext_resource type="PackedScene" uid="uid://dvu5txotupjfg" path="res://scenes/ui/objective_hud.tscn" id="6_wsv48"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_pkwu2"]
@@ -241,6 +242,9 @@ position = Vector2(72, 107)
 
 [node name="VendingMachine" parent="." unique_id=1234354338 instance=ExtResource("5_gy1eu")]
 position = Vector2(124, 20)
+
+[node name="workstation" parent="." unique_id=1359287940 instance=ExtResource("6_5ql8h")]
+position = Vector2(4, 4)
 
 [node name="ObjectiveHUD" parent="." unique_id=479570863 instance=ExtResource("6_wsv48")]
 

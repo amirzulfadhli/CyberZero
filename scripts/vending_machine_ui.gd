@@ -89,6 +89,9 @@ func _on_return_button_pressed() -> void:
 	inspection_panel.hide()
 
 func _on_maintenance_button_pressed() -> void:
+	if !GameState.ghost_message_read:
+		print("not yet")
+		return
 	main_panel.hide()
 	maintenance_panel.show()
 
@@ -143,11 +146,12 @@ func display_device_logs() -> void:
 		device_log_output.append_text("[color=%s]%s[/color]\n"  %[color, message])
 
 func reveal_transmission() -> void:
-	terminal_log("Hidden transmission detected")
-	terminal_log("Relay ID: RLY-07")
-	terminal_log("Location: Sector 09 Service Alley")
-	GameState.transmission_discovered = true
-	GameState.set_objective("Locate Relay 07 in Sector 09")
+	if !GameState.transmission_discovered:
+		terminal_log("Hidden transmission detected")
+		terminal_log("Relay ID: RLY-07")
+		terminal_log("Location: Sector 09 Service Alley")
+		GameState.transmission_discovered = true
+		GameState.set_objective("Locate Relay 07 in Sector 09")
 
 func _on_view_log_button_pressed() -> void:
 	main_panel.hide()

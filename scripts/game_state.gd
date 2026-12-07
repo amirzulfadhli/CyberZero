@@ -4,7 +4,8 @@ signal objective_changed(new_objective: String)
 var transmission_discovered = false
 var target_spawn:String = ""
 var required_transmission = false
-var current_objective = "Investigate the vending machine"
+var current_objective = "Check your workstation"
+var ghost_message_read = false
 
 func can_leave_building() -> bool:
 	return transmission_discovered

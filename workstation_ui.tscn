@@ -1,0 +1,226 @@
+[gd_scene format=3 uid="uid://c3a7tj5ol13cu"]
+
+[ext_resource type="Script" uid="uid://c3c4xpfifh3av" path="res://scripts/workstation_ui.gd" id="1_8oxr4"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8oxr4"]
+bg_color = Color(0.0627451, 0.09411765, 0.1254902, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4gp4a"]
+bg_color = Color(0.105882354, 0.16078432, 0.21176471, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qquwd"]
+bg_color = Color(0.14901961, 0.23921569, 0.2901961, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ma2yc"]
+bg_color = Color(0.105882354, 0.16078432, 0.21176471, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_f373b"]
+bg_color = Color(0.14901961, 0.23921569, 0.2901961, 1)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4x5h5"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_u34lf"]
+bg_color = Color(0.105882354, 0.16078432, 0.21176471, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_m6mgr"]
+bg_color = Color(0.14901961, 0.23921569, 0.2901961, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_70oyh"]
+bg_color = Color(0.105882354, 0.16078432, 0.21176471, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xkas0"]
+bg_color = Color(0.14901961, 0.23921569, 0.2901961, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_myifc"]
+bg_color = Color(0.105882354, 0.16078432, 0.21176471, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xtnaw"]
+bg_color = Color(0.14901961, 0.23921569, 0.2901961, 1)
+
+[node name="WorkstationUI" type="CanvasLayer" unique_id=1106026968]
+script = ExtResource("1_8oxr4")
+
+[node name="MainPanel" type="PanelContainer" parent="." unique_id=1008505252]
+visible = false
+custom_minimum_size = Vector2(400, 200)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_8oxr4")
+
+[node name="MarginContainer" type="MarginContainer" parent="MainPanel" unique_id=670167109]
+layout_mode = 2
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 32
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 32
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MainPanel/MarginContainer" unique_id=1166133638]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="GridContainer2" type="GridContainer" parent="MainPanel/MarginContainer/VBoxContainer" unique_id=660667305]
+layout_mode = 2
+columns = 2
+
+[node name="workstationHeader" type="Label" parent="MainPanel/MarginContainer/VBoxContainer/GridContainer2" unique_id=285730840]
+texture_filter = 2
+custom_minimum_size = Vector2(320, 10)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.1764706, 0.83137256, 0.7490196, 1)
+theme_override_font_sizes/font_size = 28
+text = "CYBER//OS"
+
+[node name="StatusLabel" type="Label" parent="MainPanel/MarginContainer/VBoxContainer/GridContainer2" unique_id=1605630237]
+texture_filter = 2
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.2901961, 0.87058824, 0.5019608, 1)
+theme_override_font_sizes/font_size = 28
+text = "- ONLINE"
+horizontal_alignment = 2
+
+[node name="GridContainer" type="GridContainer" parent="MainPanel/MarginContainer/VBoxContainer" unique_id=418524002]
+layout_mode = 2
+size_flags_vertical = 3
+columns = 2
+
+[node name="MessageButton" type="Button" parent="MainPanel/MarginContainer/VBoxContainer/GridContainer" unique_id=1108753057]
+texture_filter = 2
+custom_minimum_size = Vector2(185, 65)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = SubResource("StyleBoxFlat_4gp4a")
+theme_override_styles/hover = SubResource("StyleBoxFlat_qquwd")
+text = "Messages"
+
+[node name="TerminalButton" type="Button" parent="MainPanel/MarginContainer/VBoxContainer/GridContainer" unique_id=735630824]
+texture_filter = 2
+custom_minimum_size = Vector2(185, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = SubResource("StyleBoxFlat_ma2yc")
+theme_override_styles/hover = SubResource("StyleBoxFlat_f373b")
+text = "Terminal"
+icon = SubResource("AtlasTexture_4x5h5")
+
+[node name="FileButton" type="Button" parent="MainPanel/MarginContainer/VBoxContainer/GridContainer" unique_id=339370063]
+texture_filter = 2
+custom_minimum_size = Vector2(190, 65)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = SubResource("StyleBoxFlat_u34lf")
+theme_override_styles/hover = SubResource("StyleBoxFlat_m6mgr")
+text = "File Manager"
+
+[node name="NetworkButton" type="Button" parent="MainPanel/MarginContainer/VBoxContainer/GridContainer" unique_id=1214177704]
+texture_filter = 2
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = SubResource("StyleBoxFlat_70oyh")
+theme_override_styles/hover = SubResource("StyleBoxFlat_xkas0")
+text = "Network Monitor"
+
+[node name="DisconnectButton" type="Button" parent="MainPanel/MarginContainer/VBoxContainer" unique_id=1865601444]
+texture_filter = 2
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+size_flags_vertical = 8
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = SubResource("StyleBoxFlat_myifc")
+theme_override_styles/hover = SubResource("StyleBoxFlat_xtnaw")
+text = "Disconnect"
+
+[node name="MessagePanel" type="PanelContainer" parent="." unique_id=1374043006]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="MessagePanel" unique_id=50819659]
+layout_mode = 2
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 32
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 32
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MessagePanel/MarginContainer" unique_id=193660875]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="MessageHeader" type="Label" parent="MessagePanel/MarginContainer/VBoxContainer" unique_id=1983721621]
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_font_sizes/font_size = 28
+text = "Messages"
+
+[node name="MessageList" type="ItemList" parent="MessagePanel/MarginContainer/VBoxContainer" unique_id=760982514]
+layout_mode = 2
+size_flags_vertical = 3
+allow_reselect = true
+
+[node name="ReturnButton" type="Button" parent="MessagePanel/MarginContainer/VBoxContainer" unique_id=2022111599]
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Return to menu"
+
+[node name="MessageReaderPanel" type="PanelContainer" parent="." unique_id=1149354185]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="MessageReaderPanel" unique_id=869183439]
+layout_mode = 2
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 32
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 32
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MessageReaderPanel/MarginContainer" unique_id=1283287358]
+layout_mode = 2
+
+[node name="ReaderHeader" type="Label" parent="MessageReaderPanel/MarginContainer/VBoxContainer" unique_id=1185614978]
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "MESSAGE"
+
+[node name="SenderLabel" type="Label" parent="MessageReaderPanel/MarginContainer/VBoxContainer" unique_id=697420665]
+layout_mode = 2
+
+[node name="TopicLabel" type="Label" parent="MessageReaderPanel/MarginContainer/VBoxContainer" unique_id=237119766]
+layout_mode = 2
+
+[node name="HSeparator" type="HSeparator" parent="MessageReaderPanel/MarginContainer/VBoxContainer" unique_id=179260185]
+layout_mode = 2
+
+[node name="MessageBody" type="RichTextLabel" parent="MessageReaderPanel/MarginContainer/VBoxContainer" unique_id=173134242]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/normal_font_size = 20
+bbcode_enabled = true
+
+[node name="ReturnInboxButton" type="Button" parent="MessageReaderPanel/MarginContainer/VBoxContainer" unique_id=1815670626]
+layout_mode = 2
+text = "Return to Inbox"
+
+[connection signal="pressed" from="MainPanel/MarginContainer/VBoxContainer/GridContainer/MessageButton" to="." method="_on_message_button_pressed"]
+[connection signal="pressed" from="MainPanel/MarginContainer/VBoxContainer/DisconnectButton" to="." method="_on_disconnect_button_pressed"]
+[connection signal="item_selected" from="MessagePanel/MarginContainer/VBoxContainer/MessageList" to="." method="_on_message_list_item_selected"]
+[connection signal="pressed" from="MessagePanel/MarginContainer/VBoxContainer/ReturnButton" to="." method="_on_return_button_pressed"]
+[connection signal="pressed" from="MessageReaderPanel/MarginContainer/VBoxContainer/ReturnInboxButton" to="." method="_on_return_inbox_button_pressed"]

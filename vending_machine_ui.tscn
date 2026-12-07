@@ -192,7 +192,6 @@ theme_override_font_sizes/font_size = 16
 text = "Return to device menu"
 
 [node name="MaintenancePanel" type="PanelContainer" parent="." unique_id=1174567733]
-visible = false
 custom_minimum_size = Vector2(460, 400)
 anchors_preset = 8
 anchor_left = 0.5
@@ -282,6 +281,7 @@ theme_override_font_sizes/font_size = 16
 text = "Return to device menu"
 
 [node name="DeviceLogPanel" type="PanelContainer" parent="." unique_id=432939051]
+visible = false
 custom_minimum_size = Vector2(540, 460)
 custom_maximum_size = Vector2(540, 460)
 anchors_preset = 8
