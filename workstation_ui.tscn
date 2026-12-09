@@ -38,6 +38,7 @@ bg_color = Color(0.105882354, 0.16078432, 0.21176471, 1)
 bg_color = Color(0.14901961, 0.23921569, 0.2901961, 1)
 
 [node name="WorkstationUI" type="CanvasLayer" unique_id=1106026968]
+layer = 5
 script = ExtResource("1_8oxr4")
 
 [node name="MainPanel" type="PanelContainer" parent="." unique_id=1008505252]
@@ -179,6 +180,7 @@ theme_override_font_sizes/font_size = 22
 text = "Return to menu"
 
 [node name="MessageReaderPanel" type="PanelContainer" parent="." unique_id=1149354185]
+visible = false
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -219,8 +221,59 @@ bbcode_enabled = true
 layout_mode = 2
 text = "Return to Inbox"
 
+[node name="TerminalPanel" type="PanelContainer" parent="." unique_id=1580074286]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="TerminalPanel" unique_id=348830959]
+layout_mode = 2
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 32
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 32
+
+[node name="VBoxContainer" type="VBoxContainer" parent="TerminalPanel/MarginContainer" unique_id=742671999]
+layout_mode = 2
+
+[node name="TerminalHeader" type="Label" parent="TerminalPanel/MarginContainer/VBoxContainer" unique_id=1233321197]
+layout_mode = 2
+text = "CYBER// OS TERMINAL"
+
+[node name="HSeparator" type="HSeparator" parent="TerminalPanel/MarginContainer/VBoxContainer" unique_id=673513236]
+layout_mode = 2
+
+[node name="TerminalOutput" type="RichTextLabel" parent="TerminalPanel/MarginContainer/VBoxContainer" unique_id=1246259773]
+texture_filter = 2
+layout_mode = 2
+size_flags_vertical = 3
+bbcode_enabled = true
+
+[node name="CommandContainer" type="HBoxContainer" parent="TerminalPanel/MarginContainer/VBoxContainer" unique_id=1806028989]
+layout_mode = 2
+
+[node name="CommandPrompt" type="Label" parent="TerminalPanel/MarginContainer/VBoxContainer/CommandContainer" unique_id=858140837]
+layout_mode = 2
+text = "zero@cyrberos:~$"
+
+[node name="CommandInput" type="LineEdit" parent="TerminalPanel/MarginContainer/VBoxContainer/CommandContainer" unique_id=1873183205]
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "Enter command..."
+keep_editing_on_text_submit = true
+
+[node name="ReturnTerminalButton" type="Button" parent="TerminalPanel/MarginContainer/VBoxContainer" unique_id=590587867]
+texture_filter = 2
+layout_mode = 2
+text = "Return to Desktop"
+
 [connection signal="pressed" from="MainPanel/MarginContainer/VBoxContainer/GridContainer/MessageButton" to="." method="_on_message_button_pressed"]
+[connection signal="pressed" from="MainPanel/MarginContainer/VBoxContainer/GridContainer/TerminalButton" to="." method="_on_terminal_button_pressed"]
 [connection signal="pressed" from="MainPanel/MarginContainer/VBoxContainer/DisconnectButton" to="." method="_on_disconnect_button_pressed"]
 [connection signal="item_selected" from="MessagePanel/MarginContainer/VBoxContainer/MessageList" to="." method="_on_message_list_item_selected"]
 [connection signal="pressed" from="MessagePanel/MarginContainer/VBoxContainer/ReturnButton" to="." method="_on_return_button_pressed"]
 [connection signal="pressed" from="MessageReaderPanel/MarginContainer/VBoxContainer/ReturnInboxButton" to="." method="_on_return_inbox_button_pressed"]
+[connection signal="text_submitted" from="TerminalPanel/MarginContainer/VBoxContainer/CommandContainer/CommandInput" to="." method="_on_command_input_text_submitted"]
+[connection signal="pressed" from="TerminalPanel/MarginContainer/VBoxContainer/ReturnTerminalButton" to="." method="_on_return_terminal_button_pressed"]

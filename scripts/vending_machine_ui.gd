@@ -146,10 +146,11 @@ func display_device_logs() -> void:
 		device_log_output.append_text("[color=%s]%s[/color]\n"  %[color, message])
 
 func reveal_transmission() -> void:
+	terminal_log("Hidden transmission detected")
+	terminal_log("Relay ID: RLY-07")
+	terminal_log("Location: Sector 09 Service Alley")
+	
 	if !GameState.transmission_discovered:
-		terminal_log("Hidden transmission detected")
-		terminal_log("Relay ID: RLY-07")
-		terminal_log("Location: Sector 09 Service Alley")
 		GameState.transmission_discovered = true
 		GameState.set_objective("Locate Relay 07 in Sector 09")
 

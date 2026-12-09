@@ -2,7 +2,11 @@
 
 [ext_resource type="Script" uid="uid://c5nxosboaum7n" path="res://scripts/dialog_ui.gd" id="1_w1osw"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_w1osw"]
+bg_color = Color(0.078431375, 0.09411765, 0.12941177, 1)
+
 [node name="DialogUI" type="CanvasLayer" unique_id=1339823474]
+layer = 10
 script = ExtResource("1_w1osw")
 
 [node name="DialogPanel" type="PanelContainer" parent="." unique_id=2050882106]
@@ -14,6 +18,7 @@ anchor_bottom = 1.0
 offset_top = -77.0
 grow_horizontal = 2
 grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_w1osw")
 
 [node name="MarginContainer" type="MarginContainer" parent="DialogPanel" unique_id=1817169087]
 layout_mode = 2

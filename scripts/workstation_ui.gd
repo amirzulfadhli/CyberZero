@@ -8,6 +8,10 @@ extends CanvasLayer
 @onready var sender: Label = $MessageReaderPanel/MarginContainer/VBoxContainer/SenderLabel
 @onready var topic: Label = $MessageReaderPanel/MarginContainer/VBoxContainer/TopicLabel
 @onready var message: RichTextLabel = $MessageReaderPanel/MarginContainer/VBoxContainer/MessageBody
+@onready var terminal_panel: PanelContainer = $TerminalPanel
+@onready var teriminal_output: RichTextLabel = $TerminalPanel/MarginContainer/VBoxContainer/TerminalOutput
+@onready var command_input: LineEdit = $TerminalPanel/MarginContainer/VBoxContainer/CommandContainer/CommandInput
+@onready var command_prompt: Label = $TerminalPanel/MarginContainer/VBoxContainer/CommandContainer/CommandPrompt
 
 var message_list: Array = [
 	{
@@ -18,6 +22,36 @@ var message_list: Array = [
 	}
 ]
 
+var virtual_files: Dictionary = {
+	"readme.txt" : "lsit",
+	"system.log" : "[02:13] Network initialized.\n[02:17] Unknown device detected.\n[02:18] Incoming encrypted transmission.\n[02:19] Device identity lookup failed.\n[02:20] Connection terminated.\n[WARNING] Check router access logs.",
+	"personal.txt" : "what",
+}
+
+var network_devices: Dictionary = {
+	"RTR-01" : {
+		"type" : "Router",
+		"online" : true,
+		"locked" : false,
+		"files" : {
+			"access.log" : "[02:13] CAM-02 authenticated.\n[02:17] DEV-03 authenticated.\n[02:18] Device alias: ECHO_NODE\n[02:19] Transmission delivered to ZERO-WS01.\n[02:20] Remote session terminated.\n[02:21] Device record deletion requested.\n[ERROR] Deletion incomplete.",
+			"config.txt" : "Device: RTR-01\nNetwork: Sector 09 Residential\nSecurity: Enabled\nRemote access: Restricted\nLast relay: RLY-07"
+		}
+	},
+	"CAM-02" : {
+		"type" : "Security camera",
+		"online" : true,
+		"locked" : true,
+		"files" : {}
+	},
+	"DEV-03" : {
+		"type" : "Unkwown device",
+		"online" : false,
+		"locked" : true,
+		"files" : {}
+	}
+}
+
 func _ready() -> void:
 	load_messages()
 	hide()
@@ -27,6 +61,7 @@ func open_menu() -> void:
 	main_panel.show()
 	message_panel.hide()
 	reader_panel.hide()
+	terminal_panel.hide()
 	show()
 
 func _on_return_button_pressed() -> void:
@@ -77,4 +112,140 @@ func _on_return_inbox_button_pressed() -> void:
 	message_panel.show()
 
 func _on_disconnect_button_pressed() -> void:
+	player.can_move = true
+	hide()
+
+func _on_terminal_button_pressed() -> void:
 	main_panel.hide()
+	terminal_panel.show()
+
+func _on_command_input_text_submitted(new_text: String) -> void:
+	teriminal_output.append_text("zero@" + get_terminal_prompt() + ":~$ " + " " + new_text + "\n\n")
+	execute_command(new_text)
+	command_prompt.text = ("zero@" + get_terminal_prompt() + ":~$")
+	command_input.clear()
+
+func execute_command(command: String) -> void:
+	var commands = command
+	var parts = commands.split(" ", false)
+	
+	if parts.size() == 0:
+		return
+		
+	match parts[0]:
+		"help":
+			teriminal_output.append_text("hi")
+			teriminal_output.append_text("\n\n")
+		"ls":
+			var files = get_active_files()
+			for file in files.keys():
+				teriminal_output.append_text(file + "\n")
+			teriminal_output.append_text("\n\n")
+		"whoami":
+			teriminal_output.append_text("Username: Zero" )
+			teriminal_output.append_text("Role: Standard user" )
+			teriminal_output.append_text("Access level: 01" )
+			teriminal_output.append_text("\n\n")
+		"status":
+			if !GameState.connected_device:
+				teriminal_output.append_text("Network: Not connected to any device")
+			else:
+				teriminal_output.append_text(GameState.connected_device)
+			teriminal_output.append_text("\n\n")
+		"cat":
+			if parts.size() < 2:
+				teriminal_output.append_text("Usage : cat <filename>")
+				return
+			
+			var file = parts[1]
+			var files = get_active_files()
+			if files.has(file):
+				teriminal_output.append_text(files[file] + "\n")
+			else:
+				teriminal_output.append_text("no selected file")
+			teriminal_output.append_text("\n\n")
+			
+			if GameState.connected_device == "RTR-01" and file == "access.log" and !GameState.echo_node_discovered:
+				GameState.echo_node_discovered = true
+				echo_discovery_dialog()
+		"scan": 
+			for device_id in network_devices.keys():
+				var device = network_devices[device_id]
+				var status = "online" if device["online"] else "offline"
+				var locked = "locked" if device["online"] else "unlock"
+				
+				teriminal_output.append_text(device_id + "\n")
+				teriminal_output.append_text(device["type"] + "\n")
+				teriminal_output.append_text(status + "\n\n")
+				print(device_id)
+				print(device["type"])
+				print(status)
+				print(locked)
+			teriminal_output.append_text("\n\n")
+		"intel":
+			if GameState.echo_node_discovered:
+				teriminal_output.append_text("=== INTELLIGENCE DATABASE ===\n")
+				teriminal_output.append_text("INTEL-001 — The Silent Device\nDevice ID: DEV-03\nAlias: ECHO_NODE\nRecipient: ZERO-WS01\nEvidence: Router access.log\nStatus: Discovered")
+			else:
+				teriminal_output.append_text("No intelligence discovered")
+		"connect":
+			if parts.size() < 2:
+				teriminal_output.append_text("Usage : connect <device_id>")
+				return
+			
+			var device_id = parts[1]
+			if network_devices.has(device_id):
+				teriminal_output.append_text(network_devices[device_id]["type"] + "\n")
+			else:
+				teriminal_output.append_text("Device not found")
+				return
+			
+			var selected_device = network_devices[device_id]
+			if not selected_device["online"]:
+				teriminal_output.append_text("Connection failed: Device is offline")
+				return
+			elif selected_device["locked"]:
+				teriminal_output.append_text("Connecting...\nAccess denied\nAuthentication required")
+				return
+			teriminal_output.append_text("Connecting...\nConnection successfull")
+			GameState.connected_device = device_id
+			teriminal_output.append_text("\n\n")
+		"disconnect":
+			if !GameState.connected_device:
+				teriminal_output.append_text("No active conenction")
+			else:
+				teriminal_output.append_text("Disconnect from " + GameState.connected_device)
+			GameState.connected_device = ""
+			teriminal_output.append_text("\n\n")
+		"clear":
+			teriminal_output.clear()
+		_:
+			teriminal_output.append_text("invalid command")
+
+func get_active_files() -> Dictionary:
+	if !GameState.connected_device:
+		return virtual_files
+	return network_devices[GameState.connected_device]["files"]
+
+func get_terminal_prompt() -> String:
+	if GameState.connected_device == "":
+		return "cyrberos"
+	return GameState.connected_device
+
+func echo_discovery_dialog() -> void:
+	var dialog: Array = [
+		{"entity" : "ZERO", "text" : "ECHO_NODE... so that's how the message reached me."},
+		{"entity" : "ZERO", "text" : "Someone tried to erase its records. But why?"},
+		{"entity" : "ZERO", "text" : "I should keep this information. It might be useful later."}
+	]
+	command_input.release_focus()
+	command_input.editable = false
+	DialogUi.start_dialog(dialog)
+	
+	await DialogUi.dialog_finished
+	command_input.grab_focus()
+	command_input.editable = true
+
+func _on_return_terminal_button_pressed() -> void:
+	terminal_panel.hide()
+	main_panel.show()
