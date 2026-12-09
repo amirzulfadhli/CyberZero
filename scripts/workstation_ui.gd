@@ -12,6 +12,12 @@ extends CanvasLayer
 @onready var teriminal_output: RichTextLabel = $TerminalPanel/MarginContainer/VBoxContainer/TerminalOutput
 @onready var command_input: LineEdit = $TerminalPanel/MarginContainer/VBoxContainer/CommandContainer/CommandInput
 @onready var command_prompt: Label = $TerminalPanel/MarginContainer/VBoxContainer/CommandContainer/CommandPrompt
+@onready var file_manager_panel: PanelContainer = $FileManagerPanel
+@onready var storage_selector: OptionButton = $FileManagerPanel/MarginContainer/VBoxContainer/StorageSelector
+@onready var file_list: ItemList = $FileManagerPanel/MarginContainer/VBoxContainer/ContentContainer/FilerBrowser/FileList
+@onready var file_name: Label = $FileManagerPanel/MarginContainer/VBoxContainer/ContentContainer/FilePreview/FileName
+@onready var file_content: RichTextLabel = $FileManagerPanel/MarginContainer/VBoxContainer/ContentContainer/FilePreview/FileContent
+@onready var file_info: Label =$FileManagerPanel/MarginContainer/VBoxContainer/ContentContainer/FilePreview/FileInfo
 
 var message_list: Array = [
 	{
@@ -52,6 +58,9 @@ var network_devices: Dictionary = {
 	}
 }
 
+var selected_storage = "local"
+var unlocked_storage = GameState.connected_device
+
 func _ready() -> void:
 	load_messages()
 	hide()
@@ -62,6 +71,7 @@ func open_menu() -> void:
 	message_panel.hide()
 	reader_panel.hide()
 	terminal_panel.hide()
+	file_manager_panel.hide()
 	show()
 
 func _on_return_button_pressed() -> void:
@@ -134,7 +144,11 @@ func execute_command(command: String) -> void:
 		
 	match parts[0]:
 		"help":
-			teriminal_output.append_text("hi")
+			teriminal_output.append_text("ls")
+			teriminal_output.append_text("ls")
+			teriminal_output.append_text("ls")
+			teriminal_output.append_text("ls")
+			teriminal_output.append_text("ls")
 			teriminal_output.append_text("\n\n")
 		"ls":
 			var files = get_active_files()
@@ -243,9 +257,76 @@ func echo_discovery_dialog() -> void:
 	DialogUi.start_dialog(dialog)
 	
 	await DialogUi.dialog_finished
-	command_input.grab_focus()
 	command_input.editable = true
+	
+	if terminal_panel.visible:
+		command_input.grab_focus()
 
 func _on_return_terminal_button_pressed() -> void:
 	terminal_panel.hide()
+	main_panel.show()
+
+func _on_file_button_pressed() -> void:
+	load_storage_option()
+	load_files()
+	selected_storage = "local"
+	file_manager_panel.show()
+	main_panel.hide()
+
+func load_files(query: String = "") -> void:
+	file_list.clear()
+	file_name.text = "No file selected"
+	file_content.text = "Select a file to preview its content"
+	
+	var storage_files = get_storage_files()
+	
+	for file in storage_files.keys():
+		if query.is_empty() or file.to_lower().contains(query.to_lower()):
+			file_list.add_item(file)
+
+func _on_file_list_item_selected(index: int) -> void:
+	var selected_file = file_list.get_item_text(index)
+	var available_file = get_storage_files()
+	
+	if !available_file.has(selected_file):
+		return
+	
+	var content = available_file[selected_file]
+	
+	file_name.text = selected_file
+	file_content.text = content
+	check_file_discovery(selected_storage, selected_file)
+
+func _on_file_search_text_changed(new_text: String) -> void:
+	load_files(new_text)
+
+func load_storage_option() -> void:
+	storage_selector.clear()
+	storage_selector.add_item("Local — ZERO-WS01")
+	
+	if GameState.connected_device:
+		storage_selector.add_item(GameState.connected_device)
+
+func _on_storage_selector_item_selected(index: int) -> void:
+	if index == 0:
+		selected_storage = "local"
+	else:
+		selected_storage = GameState.connected_device
+	load_files()
+
+func get_storage_files() ->  Dictionary:
+	if selected_storage == "local":
+		return virtual_files
+	elif selected_storage == GameState.connected_device:
+		return network_devices[GameState.connected_device]["files"]
+	else:
+		return {}
+
+func check_file_discovery(storage_id: String, filename: String) -> void:
+	if storage_id == "RTR-01" and filename == "access.log" and !GameState.echo_node_discovered:
+		GameState.echo_node_discovered = true
+		echo_discovery_dialog()
+
+func _on_manager_return_button_pressed() -> void:
+	file_manager_panel.hide()
 	main_panel.show()

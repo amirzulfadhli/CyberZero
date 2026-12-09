@@ -222,6 +222,7 @@ layout_mode = 2
 text = "Return to Inbox"
 
 [node name="TerminalPanel" type="PanelContainer" parent="." unique_id=1580074286]
+visible = false
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -269,11 +270,75 @@ texture_filter = 2
 layout_mode = 2
 text = "Return to Desktop"
 
+[node name="FileManagerPanel" type="PanelContainer" parent="." unique_id=474385791]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="FileManagerPanel" unique_id=1300929720]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="FileManagerPanel/MarginContainer" unique_id=951123626]
+layout_mode = 2
+
+[node name="FileManagerHeader" type="Label" parent="FileManagerPanel/MarginContainer/VBoxContainer" unique_id=1223044743]
+layout_mode = 2
+
+[node name="StorageSelector" type="OptionButton" parent="FileManagerPanel/MarginContainer/VBoxContainer" unique_id=980738943]
+layout_mode = 2
+
+[node name="HSeparator" type="HSeparator" parent="FileManagerPanel/MarginContainer/VBoxContainer" unique_id=68975963]
+layout_mode = 2
+
+[node name="StoragePath" type="Label" parent="FileManagerPanel/MarginContainer/VBoxContainer" unique_id=356454338]
+layout_mode = 2
+
+[node name="ContentContainer" type="HBoxContainer" parent="FileManagerPanel/MarginContainer/VBoxContainer" unique_id=1190319837]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="FilerBrowser" type="VBoxContainer" parent="FileManagerPanel/MarginContainer/VBoxContainer/ContentContainer" unique_id=304743197]
+layout_mode = 2
+
+[node name="FileSearch" type="LineEdit" parent="FileManagerPanel/MarginContainer/VBoxContainer/ContentContainer/FilerBrowser" unique_id=907588167]
+layout_mode = 2
+placeholder_text = "Search file"
+
+[node name="FileList" type="ItemList" parent="FileManagerPanel/MarginContainer/VBoxContainer/ContentContainer/FilerBrowser" unique_id=269434608]
+custom_minimum_size = Vector2(250, 0)
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="FilePreview" type="VBoxContainer" parent="FileManagerPanel/MarginContainer/VBoxContainer/ContentContainer" unique_id=800747216]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="FileName" type="Label" parent="FileManagerPanel/MarginContainer/VBoxContainer/ContentContainer/FilePreview" unique_id=1853344713]
+layout_mode = 2
+
+[node name="FileContent" type="RichTextLabel" parent="FileManagerPanel/MarginContainer/VBoxContainer/ContentContainer/FilePreview" unique_id=1802049415]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="FileInfo" type="Label" parent="FileManagerPanel/MarginContainer/VBoxContainer/ContentContainer/FilePreview" unique_id=285962380]
+layout_mode = 2
+
+[node name="ManagerReturnButton" type="Button" parent="FileManagerPanel/MarginContainer/VBoxContainer" unique_id=613365363]
+layout_mode = 2
+text = "Return to Menu"
+
 [connection signal="pressed" from="MainPanel/MarginContainer/VBoxContainer/GridContainer/MessageButton" to="." method="_on_message_button_pressed"]
 [connection signal="pressed" from="MainPanel/MarginContainer/VBoxContainer/GridContainer/TerminalButton" to="." method="_on_terminal_button_pressed"]
+[connection signal="pressed" from="MainPanel/MarginContainer/VBoxContainer/GridContainer/FileButton" to="." method="_on_file_button_pressed"]
 [connection signal="pressed" from="MainPanel/MarginContainer/VBoxContainer/DisconnectButton" to="." method="_on_disconnect_button_pressed"]
 [connection signal="item_selected" from="MessagePanel/MarginContainer/VBoxContainer/MessageList" to="." method="_on_message_list_item_selected"]
 [connection signal="pressed" from="MessagePanel/MarginContainer/VBoxContainer/ReturnButton" to="." method="_on_return_button_pressed"]
 [connection signal="pressed" from="MessageReaderPanel/MarginContainer/VBoxContainer/ReturnInboxButton" to="." method="_on_return_inbox_button_pressed"]
 [connection signal="text_submitted" from="TerminalPanel/MarginContainer/VBoxContainer/CommandContainer/CommandInput" to="." method="_on_command_input_text_submitted"]
 [connection signal="pressed" from="TerminalPanel/MarginContainer/VBoxContainer/ReturnTerminalButton" to="." method="_on_return_terminal_button_pressed"]
+[connection signal="item_selected" from="FileManagerPanel/MarginContainer/VBoxContainer/StorageSelector" to="." method="_on_storage_selector_item_selected"]
+[connection signal="text_changed" from="FileManagerPanel/MarginContainer/VBoxContainer/ContentContainer/FilerBrowser/FileSearch" to="." method="_on_file_search_text_changed"]
+[connection signal="item_selected" from="FileManagerPanel/MarginContainer/VBoxContainer/ContentContainer/FilerBrowser/FileList" to="." method="_on_file_list_item_selected"]
+[connection signal="pressed" from="FileManagerPanel/MarginContainer/VBoxContainer/ManagerReturnButton" to="." method="_on_manager_return_button_pressed"]
