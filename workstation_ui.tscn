@@ -271,6 +271,7 @@ layout_mode = 2
 text = "Return to Desktop"
 
 [node name="FileManagerPanel" type="PanelContainer" parent="." unique_id=474385791]
+visible = false
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -306,6 +307,9 @@ layout_mode = 2
 layout_mode = 2
 placeholder_text = "Search file"
 
+[node name="ShowHiddenFiles" type="CheckBox" parent="FileManagerPanel/MarginContainer/VBoxContainer/ContentContainer/FilerBrowser" unique_id=69797923]
+layout_mode = 2
+
 [node name="FileList" type="ItemList" parent="FileManagerPanel/MarginContainer/VBoxContainer/ContentContainer/FilerBrowser" unique_id=269434608]
 custom_minimum_size = Vector2(250, 0)
 layout_mode = 2
@@ -329,9 +333,74 @@ layout_mode = 2
 layout_mode = 2
 text = "Return to Menu"
 
+[node name="NetworkMonitorPanel" type="PanelContainer" parent="." unique_id=1056803874]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="NetworkMonitorPanel" unique_id=1822211086]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="NetworkMonitorPanel/MarginContainer" unique_id=1736784144]
+layout_mode = 2
+
+[node name="NetworkHeader" type="Label" parent="NetworkMonitorPanel/MarginContainer/VBoxContainer" unique_id=940870337]
+layout_mode = 2
+
+[node name="HSeparator" type="HSeparator" parent="NetworkMonitorPanel/MarginContainer/VBoxContainer" unique_id=2135151658]
+layout_mode = 2
+
+[node name="ContentContainer" type="HBoxContainer" parent="NetworkMonitorPanel/MarginContainer/VBoxContainer" unique_id=1078260634]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="NetworkMonitorPanel/MarginContainer/VBoxContainer/ContentContainer" unique_id=696508944]
+layout_mode = 2
+
+[node name="DeviceList" type="ItemList" parent="NetworkMonitorPanel/MarginContainer/VBoxContainer/ContentContainer/VBoxContainer" unique_id=663208552]
+custom_minimum_size = Vector2(250, 0)
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="NetworkStatus" type="Label" parent="NetworkMonitorPanel/MarginContainer/VBoxContainer/ContentContainer/VBoxContainer" unique_id=1536007473]
+layout_mode = 2
+
+[node name="DeviceDetails" type="VBoxContainer" parent="NetworkMonitorPanel/MarginContainer/VBoxContainer/ContentContainer" unique_id=490407994]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="DeviceName" type="Label" parent="NetworkMonitorPanel/MarginContainer/VBoxContainer/ContentContainer/DeviceDetails" unique_id=556793262]
+layout_mode = 2
+
+[node name="DeviceInfo" type="RichTextLabel" parent="NetworkMonitorPanel/MarginContainer/VBoxContainer/ContentContainer/DeviceDetails" unique_id=184683238]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="ConnectionControls" type="HBoxContainer" parent="NetworkMonitorPanel/MarginContainer/VBoxContainer/ContentContainer/DeviceDetails" unique_id=2016435296]
+layout_mode = 2
+
+[node name="ConnectButton" type="Button" parent="NetworkMonitorPanel/MarginContainer/VBoxContainer/ContentContainer/DeviceDetails/ConnectionControls" unique_id=1524421078]
+layout_mode = 2
+text = "Connect"
+
+[node name="DisconnectDeviceButton" type="Button" parent="NetworkMonitorPanel/MarginContainer/VBoxContainer/ContentContainer/DeviceDetails/ConnectionControls" unique_id=724602020]
+layout_mode = 2
+text = "Disconnect"
+
+[node name="ScanButton" type="Button" parent="NetworkMonitorPanel/MarginContainer/VBoxContainer" unique_id=1367476860]
+layout_mode = 2
+text = "Scan"
+
+[node name="ReturnNetworkButton" type="Button" parent="NetworkMonitorPanel/MarginContainer/VBoxContainer" unique_id=1592507317]
+layout_mode = 2
+text = "Return to Menu"
+
 [connection signal="pressed" from="MainPanel/MarginContainer/VBoxContainer/GridContainer/MessageButton" to="." method="_on_message_button_pressed"]
 [connection signal="pressed" from="MainPanel/MarginContainer/VBoxContainer/GridContainer/TerminalButton" to="." method="_on_terminal_button_pressed"]
 [connection signal="pressed" from="MainPanel/MarginContainer/VBoxContainer/GridContainer/FileButton" to="." method="_on_file_button_pressed"]
+[connection signal="pressed" from="MainPanel/MarginContainer/VBoxContainer/GridContainer/NetworkButton" to="." method="_on_network_button_pressed"]
 [connection signal="pressed" from="MainPanel/MarginContainer/VBoxContainer/DisconnectButton" to="." method="_on_disconnect_button_pressed"]
 [connection signal="item_selected" from="MessagePanel/MarginContainer/VBoxContainer/MessageList" to="." method="_on_message_list_item_selected"]
 [connection signal="pressed" from="MessagePanel/MarginContainer/VBoxContainer/ReturnButton" to="." method="_on_return_button_pressed"]
@@ -340,5 +409,11 @@ text = "Return to Menu"
 [connection signal="pressed" from="TerminalPanel/MarginContainer/VBoxContainer/ReturnTerminalButton" to="." method="_on_return_terminal_button_pressed"]
 [connection signal="item_selected" from="FileManagerPanel/MarginContainer/VBoxContainer/StorageSelector" to="." method="_on_storage_selector_item_selected"]
 [connection signal="text_changed" from="FileManagerPanel/MarginContainer/VBoxContainer/ContentContainer/FilerBrowser/FileSearch" to="." method="_on_file_search_text_changed"]
+[connection signal="pressed" from="FileManagerPanel/MarginContainer/VBoxContainer/ContentContainer/FilerBrowser/ShowHiddenFiles" to="." method="_on_show_hidden_files_pressed"]
 [connection signal="item_selected" from="FileManagerPanel/MarginContainer/VBoxContainer/ContentContainer/FilerBrowser/FileList" to="." method="_on_file_list_item_selected"]
 [connection signal="pressed" from="FileManagerPanel/MarginContainer/VBoxContainer/ManagerReturnButton" to="." method="_on_manager_return_button_pressed"]
+[connection signal="item_selected" from="NetworkMonitorPanel/MarginContainer/VBoxContainer/ContentContainer/VBoxContainer/DeviceList" to="." method="_on_device_list_item_selected"]
+[connection signal="pressed" from="NetworkMonitorPanel/MarginContainer/VBoxContainer/ContentContainer/DeviceDetails/ConnectionControls/ConnectButton" to="." method="_on_connect_button_pressed"]
+[connection signal="pressed" from="NetworkMonitorPanel/MarginContainer/VBoxContainer/ContentContainer/DeviceDetails/ConnectionControls/DisconnectDeviceButton" to="." method="_on_disconnect_device_button_pressed"]
+[connection signal="pressed" from="NetworkMonitorPanel/MarginContainer/VBoxContainer/ScanButton" to="." method="_on_scan_button_pressed"]
+[connection signal="pressed" from="NetworkMonitorPanel/MarginContainer/VBoxContainer/ReturnNetworkButton" to="." method="_on_return_network_button_pressed"]

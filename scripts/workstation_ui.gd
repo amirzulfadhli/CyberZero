@@ -17,7 +17,13 @@ extends CanvasLayer
 @onready var file_list: ItemList = $FileManagerPanel/MarginContainer/VBoxContainer/ContentContainer/FilerBrowser/FileList
 @onready var file_name: Label = $FileManagerPanel/MarginContainer/VBoxContainer/ContentContainer/FilePreview/FileName
 @onready var file_content: RichTextLabel = $FileManagerPanel/MarginContainer/VBoxContainer/ContentContainer/FilePreview/FileContent
-@onready var file_info: Label =$FileManagerPanel/MarginContainer/VBoxContainer/ContentContainer/FilePreview/FileInfo
+@onready var file_info: Label = $FileManagerPanel/MarginContainer/VBoxContainer/ContentContainer/FilePreview/FileInfo
+@onready var hidden_files: CheckBox = $FileManagerPanel/MarginContainer/VBoxContainer/ContentContainer/FilerBrowser/ShowHiddenFiles
+@onready var network_monitor_panel: PanelContainer = $NetworkMonitorPanel
+@onready var device_list: ItemList = $NetworkMonitorPanel/MarginContainer/VBoxContainer/ContentContainer/VBoxContainer/DeviceList
+@onready var device_name: Label = $NetworkMonitorPanel/MarginContainer/VBoxContainer/ContentContainer/DeviceDetails/DeviceName
+@onready var device_info: RichTextLabel = $NetworkMonitorPanel/MarginContainer/VBoxContainer/ContentContainer/DeviceDetails/DeviceInfo
+@onready var network_status: Label = $NetworkMonitorPanel/MarginContainer/VBoxContainer/ContentContainer/VBoxContainer/NetworkStatus
 
 var message_list: Array = [
 	{
@@ -32,6 +38,8 @@ var virtual_files: Dictionary = {
 	"readme.txt" : "lsit",
 	"system.log" : "[02:13] Network initialized.\n[02:17] Unknown device detected.\n[02:18] Incoming encrypted transmission.\n[02:19] Device identity lookup failed.\n[02:20] Connection terminated.\n[WARNING] Check router access logs.",
 	"personal.txt" : "what",
+	".session_cache" : ".",
+	".deleted_records" : "."
 }
 
 var network_devices: Dictionary = {
@@ -60,6 +68,7 @@ var network_devices: Dictionary = {
 
 var selected_storage = "local"
 var unlocked_storage = GameState.connected_device
+var selected_device = ""
 
 func _ready() -> void:
 	load_messages()
@@ -72,6 +81,7 @@ func open_menu() -> void:
 	reader_panel.hide()
 	terminal_panel.hide()
 	file_manager_panel.hide()
+	network_monitor_panel.hide()
 	show()
 
 func _on_return_button_pressed() -> void:
@@ -152,7 +162,15 @@ func execute_command(command: String) -> void:
 			teriminal_output.append_text("\n\n")
 		"ls":
 			var files = get_active_files()
+			var show_all = false
+			
+			if parts.size() > 1:
+				if parts[1] == "-a":
+					show_all = true
 			for file in files.keys():
+				if !show_all and file.begins_with("."):
+					continue
+					
 				teriminal_output.append_text(file + "\n")
 			teriminal_output.append_text("\n\n")
 		"whoami":
@@ -204,32 +222,17 @@ func execute_command(command: String) -> void:
 				teriminal_output.append_text("No intelligence discovered")
 		"connect":
 			if parts.size() < 2:
-				teriminal_output.append_text("Usage : connect <device_id>")
+				teriminal_output.append_text("Usage : connect <device_id>" + "\n\n")
 				return
 			
 			var device_id = parts[1]
-			if network_devices.has(device_id):
-				teriminal_output.append_text(network_devices[device_id]["type"] + "\n")
-			else:
-				teriminal_output.append_text("Device not found")
-				return
+			var device = connect_to_device(device_id)
 			
-			var selected_device = network_devices[device_id]
-			if not selected_device["online"]:
-				teriminal_output.append_text("Connection failed: Device is offline")
-				return
-			elif selected_device["locked"]:
-				teriminal_output.append_text("Connecting...\nAccess denied\nAuthentication required")
-				return
-			teriminal_output.append_text("Connecting...\nConnection successfull")
-			GameState.connected_device = device_id
+			teriminal_output.append_text(device + "\n")
 			teriminal_output.append_text("\n\n")
 		"disconnect":
-			if !GameState.connected_device:
-				teriminal_output.append_text("No active conenction")
-			else:
-				teriminal_output.append_text("Disconnect from " + GameState.connected_device)
-			GameState.connected_device = ""
+			var disconnect_device = disconnect_from_device() 
+			teriminal_output.append_text(disconnect_device + "\n")
 			teriminal_output.append_text("\n\n")
 		"clear":
 			teriminal_output.clear()
@@ -281,6 +284,9 @@ func load_files(query: String = "") -> void:
 	var storage_files = get_storage_files()
 	
 	for file in storage_files.keys():
+		if not hidden_files.button_pressed and file.begins_with("."):
+			continue
+			
 		if query.is_empty() or file.to_lower().contains(query.to_lower()):
 			file_list.add_item(file)
 
@@ -327,6 +333,66 @@ func check_file_discovery(storage_id: String, filename: String) -> void:
 		GameState.echo_node_discovered = true
 		echo_discovery_dialog()
 
+func _on_show_hidden_files_pressed() -> void:
+	load_files()
+
 func _on_manager_return_button_pressed() -> void:
 	file_manager_panel.hide()
+	main_panel.show()
+
+func _on_network_button_pressed() -> void:
+	network_monitor_panel.show()
+	main_panel.hide()
+
+func scan_network() -> void:
+	device_list.clear()
+	
+	for device in network_devices.keys():
+		device_list.add_item(device)
+
+func _on_scan_button_pressed() -> void:
+	scan_network()
+
+func _on_device_list_item_selected(index: int) -> void:
+	selected_device = device_list.get_item_text(index)
+	
+	if network_devices.has(selected_device):
+		var device = network_devices[selected_device]
+		device_name.text = selected_device + "\n"
+		device_info.text = "Type: " + (device["type"]) + "\n"
+		
+		var availability = "Online" if device["online"] else "Unavailable"
+		var lock = "Locked" if device["locked"] else "Unlock"
+		
+		device_info.text += "Status: " + availability + "\n" + "Condition: " + lock
+
+func _on_connect_button_pressed() -> void:
+	var connected_device = connect_to_device(selected_device)
+	network_status.text = connected_device
+
+func connect_to_device(device_id: String) -> String:
+	if device_id.is_empty():
+		return "No device selected"
+	if !network_devices.has(device_id):
+		return "Device not found"
+	if !network_devices[device_id]["online"]:
+		return "Connection failed: Device offline"
+	if network_devices[device_id]["locked"]:
+		return "Access denied"
+	GameState.connected_device = device_id
+	return "Connection successful"
+
+func disconnect_from_device() -> String:
+	if GameState.connected_device.is_empty():
+		return "No active connection"
+	var connected_device = GameState.connected_device
+	GameState.connected_device = "" 
+	return "Disconnecting from " + connected_device
+
+func _on_disconnect_device_button_pressed() -> void:
+	var disconnect_device = disconnect_from_device()
+	network_status.text = disconnect_device
+
+func _on_return_network_button_pressed() -> void:
+	network_monitor_panel.hide()
 	main_panel.show()
