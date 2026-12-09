@@ -24,6 +24,8 @@ extends CanvasLayer
 @onready var device_name: Label = $NetworkMonitorPanel/MarginContainer/VBoxContainer/ContentContainer/DeviceDetails/DeviceName
 @onready var device_info: RichTextLabel = $NetworkMonitorPanel/MarginContainer/VBoxContainer/ContentContainer/DeviceDetails/DeviceInfo
 @onready var network_status: Label = $NetworkMonitorPanel/MarginContainer/VBoxContainer/ContentContainer/VBoxContainer/NetworkStatus
+@onready var network_map: GraphEdit = $NetworkMonitorPanel/MarginContainer/VBoxContainer/ContentContainer/NetworkMap
+@onready var workstation_node: GraphNode = $NetworkMonitorPanel/MarginContainer/VBoxContainer/ContentContainer/NetworkMap/WorkstationNode
 
 var message_list: Array = [
 	{
@@ -351,6 +353,7 @@ func scan_network() -> void:
 		device_list.add_item(device)
 
 func _on_scan_button_pressed() -> void:
+	generate_graph_node()
 	scan_network()
 
 func _on_device_list_item_selected(index: int) -> void:
@@ -392,6 +395,35 @@ func disconnect_from_device() -> String:
 func _on_disconnect_device_button_pressed() -> void:
 	var disconnect_device = disconnect_from_device()
 	network_status.text = disconnect_device
+
+func generate_graph_node() -> void:
+	var y_ofset = 200
+	
+	network_map.clear_connections()
+	
+	for child in network_map.get_children():
+		if child is GraphNode and child.name != "WorkstationNode":
+			child.queue_free()
+	
+	for device in network_devices:
+		var new_node = GraphNode.new()
+		new_node.title = device
+		new_node.position_offset = Vector2(100, y_ofset)
+		new_node.custom_minimum_size = Vector2(160, 80)
+		new_node.set_slot_enabled_left(0, true)
+		network_map.add_child(new_node)
+		network_map.connect_node(workstation_node.name, 0, new_node.name, 0)
+		
+		var type = Label.new()
+		type.text = network_devices[device]["type"]
+		new_node.add_child(type)
+		
+		var availability = Label.new()
+		availability.text = "Available" if network_devices[device]["online"] else "Unavailable"
+		availability.modulate = Color.GREEN if network_devices[device]["online"] else Color.RED
+		new_node.add_child(availability)
+		
+		y_ofset += 120
 
 func _on_return_network_button_pressed() -> void:
 	network_monitor_panel.hide()

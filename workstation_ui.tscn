@@ -367,6 +367,36 @@ size_flags_vertical = 3
 [node name="NetworkStatus" type="Label" parent="NetworkMonitorPanel/MarginContainer/VBoxContainer/ContentContainer/VBoxContainer" unique_id=1536007473]
 layout_mode = 2
 
+[node name="NetworkMap" type="GraphEdit" parent="NetworkMonitorPanel/MarginContainer/VBoxContainer/ContentContainer" unique_id=66913308]
+custom_minimum_size = Vector2(400, 250)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="WorkstationNode" type="GraphNode" parent="NetworkMonitorPanel/MarginContainer/VBoxContainer/ContentContainer/NetworkMap" unique_id=613961897]
+custom_minimum_size = Vector2(160, 80)
+layout_mode = 0
+offset_left = 104.0
+offset_top = 71.0
+offset_right = 280.0
+offset_bottom = 151.0
+mouse_filter = 1
+position_offset = Vector2(104, 71)
+title = "ZERO-WS01"
+slot/0/left_enabled = false
+slot/0/left_type = 0
+slot/0/left_color = Color(1, 1, 1, 1)
+slot/0/left_icon = null
+slot/0/right_enabled = true
+slot/0/right_type = 0
+slot/0/right_color = Color(1, 1, 1, 1)
+slot/0/right_icon = null
+slot/0/draw_stylebox = true
+
+[node name="DeviceType" type="Label" parent="NetworkMonitorPanel/MarginContainer/VBoxContainer/ContentContainer/NetworkMap/WorkstationNode" unique_id=1983765580]
+layout_mode = 2
+text = "Local Workstation"
+
 [node name="DeviceDetails" type="VBoxContainer" parent="NetworkMonitorPanel/MarginContainer/VBoxContainer/ContentContainer" unique_id=490407994]
 layout_mode = 2
 size_flags_horizontal = 3
