@@ -351,6 +351,9 @@ func scan_network() -> void:
 	
 	for device in network_devices.keys():
 		device_list.add_item(device)
+	selected_device = ""
+	device_name.text = "No device is selected"
+	device_info.text = "Select a device to view its information"
 
 func _on_scan_button_pressed() -> void:
 	generate_graph_node()
@@ -368,10 +371,19 @@ func _on_device_list_item_selected(index: int) -> void:
 		var lock = "Locked" if device["locked"] else "Unlock"
 		
 		device_info.text += "Status: " + availability + "\n" + "Condition: " + lock
+		
+		var device_id = device_list.get_item_text(index)
+		display_node_info(device_id)
+		
+		for node in network_map.get_children():
+			if node is GraphNode:
+				node.selected = node.title == selected_device
+				print(node.title, " : ", node.selected)
 
 func _on_connect_button_pressed() -> void:
 	var connected_device = connect_to_device(selected_device)
 	network_status.text = connected_device
+	update_connection_activity()
 
 func connect_to_device(device_id: String) -> String:
 	if device_id.is_empty():
@@ -395,9 +407,10 @@ func disconnect_from_device() -> String:
 func _on_disconnect_device_button_pressed() -> void:
 	var disconnect_device = disconnect_from_device()
 	network_status.text = disconnect_device
+	update_connection_activity()
 
 func generate_graph_node() -> void:
-	var y_ofset = 200
+	var y_ofset = 60
 	
 	network_map.clear_connections()
 	
@@ -408,9 +421,10 @@ func generate_graph_node() -> void:
 	for device in network_devices:
 		var new_node = GraphNode.new()
 		new_node.title = device
-		new_node.position_offset = Vector2(100, y_ofset)
+		new_node.position_offset = Vector2(340, y_ofset)
 		new_node.custom_minimum_size = Vector2(160, 80)
 		new_node.set_slot_enabled_left(0, true)
+		
 		network_map.add_child(new_node)
 		network_map.connect_node(workstation_node.name, 0, new_node.name, 0)
 		
@@ -423,7 +437,38 @@ func generate_graph_node() -> void:
 		availability.modulate = Color.GREEN if network_devices[device]["online"] else Color.RED
 		new_node.add_child(availability)
 		
-		y_ofset += 120
+		y_ofset += 140
+
+func update_connection_activity() -> void:
+	for node in network_map.get_children():
+			if node is GraphNode and node != workstation_node:
+				var activity = 1.0 if node.title == GameState.connected_device else 0.0
+				
+				network_map.set_connection_activity(workstation_node.name, 0, node.name, 0, activity)
+
+func _on_network_map_node_selected(node: Node) -> void:
+	if node is GraphNode and node != workstation_node:
+		var node_id = node.title
+		display_node_info(node_id)
+ 
+func display_node_info(node_id: String) -> void:
+	if not network_devices.has(node_id):
+		return
+	selected_device = node_id
+	var device = network_devices[selected_device]
+	
+	device_name.text = selected_device + "\n"
+	device_info.text = "Type: " + (device["type"]) + "\n"
+	
+	var availability = "Online" if device["online"] else "Unavailable"
+	var lock = "Locked" if device["locked"] else "Unlock"
+	
+	device_info.text += "Status: " + availability + "\n" + "Condition: " + lock
+	
+	for i in range(device_list.item_count):
+		if device_list.get_item_text(i) == selected_device:
+			device_list.select(i)
+			break
 
 func _on_return_network_button_pressed() -> void:
 	network_monitor_panel.hide()
